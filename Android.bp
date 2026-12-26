@@ -6,6 +6,7 @@ android_app {
     name: "Gallery2",
 
     static_libs: [
+        "ArkUIWidgets",
         "com.google.android.material_material",
         "androidx.annotation_annotation",
         "androidx.fragment_fragment",
