@@ -163,6 +163,9 @@ public class ImageSavingTask extends ProcessingTask {
         }
         Bitmap bitmap = ImageLoader.loadConstrainedBitmap(sourceUri, getContext(),
                 notificationBitmapSize, null, true);
+        if (bitmap == null) {
+            return null;
+        }
         CachingPipeline pipeline = new CachingPipeline(FiltersManager.getManager(), "Thumb");
         return pipeline.renderFinalImage(bitmap, preset);
     }

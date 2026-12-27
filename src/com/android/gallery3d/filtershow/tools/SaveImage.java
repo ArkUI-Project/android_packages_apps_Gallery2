@@ -395,8 +395,8 @@ public class SaveImage {
         int num_tries = 0;
         int sampleSize = 1;
 
-        File sourceFile = getLocalFileFromUri(mContext,mSourceUri);
-        boolean saveHeif = sourceFile.getName().endsWith(POSTFIX_HEIC);
+        File sourceFile = getLocalFileFromUri(mContext, mSourceUri);
+        boolean saveHeif = sourceFile != null && sourceFile.getName().endsWith(POSTFIX_HEIC);
 
         // If necessary, move the source file into the auxiliary directory,
         // newSourceUri is then pointing to the new location.
@@ -492,6 +492,9 @@ public class SaveImage {
                         "Saving");
 
                 bitmap = pipeline.renderFinalImage(bitmap, preset);
+                if (bitmap == null) {
+                    return null;
+                }
 
                 // Check for Fusion
                 FilterFusionRepresentation fusionRep = findFusionRepresentation(preset);
@@ -643,7 +646,7 @@ public class SaveImage {
         float scaleFactor = 1f;
 
         Intent processIntent = ProcessingService.getSaveIntent(filterShowActivity, preset,
-                destination, selectedImageUri, sourceImageUri, flatten, 90,
+                destination, selectedImageUri, sourceImageUri, flatten, 100,
                 scaleFactor, true, filterShowActivity.getRequestId());
 
         filterShowActivity.startService(processIntent);
@@ -733,7 +736,10 @@ public class SaveImage {
 
                     @Override
                     public void onCursorResult(Cursor cursor) {
-                        file[0] = new File(cursor.getString(0));
+                        String path = cursor.getString(0);
+                        if (path != null) {
+                            file[0] = new File(path);
+                        }
                     }
                 });
             }

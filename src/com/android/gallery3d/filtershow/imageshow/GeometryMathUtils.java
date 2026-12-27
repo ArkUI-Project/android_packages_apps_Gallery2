@@ -310,6 +310,9 @@ public final class GeometryMathUtils {
     }
 
     private static Bitmap applyFullGeometryMatrix(Bitmap image, GeometryHolder holder) {
+        if (image == null) {
+            return null;
+        }
         int width = image.getWidth();
         int height = image.getHeight();
         RectF crop = getTrueCropRect(holder, width, height);

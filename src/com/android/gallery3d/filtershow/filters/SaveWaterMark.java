@@ -136,7 +136,7 @@ public class SaveWaterMark {
     }
 
     public void saveImage(Context context, Bitmap bitmap, Uri selectedUri, Handler handler) {
-        saveImage(context, bitmap, selectedUri, handler, 90, 1f, false);
+        saveImage(context, bitmap, selectedUri, handler, 100, 1f, false);
 
     }
 

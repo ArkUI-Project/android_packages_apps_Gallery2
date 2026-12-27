@@ -300,6 +300,9 @@ public class CachingPipeline implements PipelineInterface {
             mEnvironment.setQuality(FilterEnvironment.QUALITY_FINAL);
             mEnvironment.setScaleFactor(1.0f);
             mFiltersManager.freeFilterResources(preset);
+            if (bitmap == null) {
+                return null;
+            }
             bitmap = preset.applyGeometry(bitmap, mEnvironment);
             bitmap = preset.apply(bitmap, mEnvironment);
             return bitmap;
